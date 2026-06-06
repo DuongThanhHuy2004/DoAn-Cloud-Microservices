@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-service-deployment
+spec:
+  replicas: 2 # Chạy 2 bản sao (Pod) để lát nữa demo tính năng tự phục hồi
+  selector:
+    matchLabels:
+      app: product-service
+  template:
+    metadata:
+      labels:
+        app: product-service
+    spec:
+      containers:
+        - name: product-service
+          image: product-service:v1
+          imagePullPolicy: IfNotPresent # Rất quan trọng: Báo cho K8s dùng image có sẵn trong máy tính
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-service-service
+spec:
+  type: LoadBalancer # Expose ra ngoài để bạn truy cập được bằng trình duyệt
+  selector:
+    app: product-service
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080

@@ -1,0 +1,12 @@
+# Bỏ qua thư mục thư viện khổng lồ
+node_modules/
+target/
+.idea/
+
+# Bỏ qua các file sinh tự động của Java
+*.class
+
+# Bỏ qua các file cài đặt tạm của Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Hệ Thống Microservices K8s</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 30px; background-color: #f4f4f9; display: flex; gap: 20px; justify-content: center;}
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 400px; }
+        h2 { color: #333; text-align: center; }
+        ul { list-style-type: none; padding: 0; }
+        li { padding: 10px; border-bottom: 1px solid #ddd; font-size: 16px; color: #555;}
+        li:last-child { border-bottom: none; }
+        .error { color: red; font-weight: bold; text-align: center;}
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>🛍️ Danh Sách Sản Phẩm</h2>
+        <ul id="productList"><li>Đang tải dữ liệu...</li></ul>
+    </div>
+
+    <div class="card">
+        <h2>📦 Quản Lý Đơn Hàng</h2>
+        <ul id="orderList"><li>Đang tải dữ liệu...</li></ul>
+    </div>
+
+    <script>
+        // Lấy data Sản phẩm (Cổng 8080)
+        fetch('https://product-app.thankfulmeadow-6c3f32c4.eastasia.azurecontainerapps.io/api/products')
+            .then(res => res.json())
+            .then(data => {
+                const list = document.getElementById('productList');
+                list.innerHTML = '';
+                data.forEach(item => list.innerHTML += `<li>✔️ ${item}</li>`);
+            })
+            .catch(() => document.getElementById('productList').innerHTML = '<li class="error">Lỗi kết nối Product Service!</li>');
+
+        // Lấy data Đơn hàng (Cổng 8081)
+        fetch('https://order-app.thankfulmeadow-6c3f32c4.eastasia.azurecontainerapps.io/api/orders')
+            .then(res => res.json())
+            .then(data => {
+                const list = document.getElementById('orderList');
+                list.innerHTML = '';
+                data.forEach(item => list.innerHTML += `<li>🛒 ${item}</li>`);
+            })
+            .catch(() => document.getElementById('orderList').innerHTML = '<li class="error">Lỗi kết nối Order Service!</li>');
+    </script>
+</body>
+</html>
